@@ -41,9 +41,9 @@ services:
       "0.0.0.0", 
       "--enhance-graphiql",
       "-j",
-      "--watch",  # Watch for schema changes
-      "--show-error-stack",  # Show error stack in GraphiQL
-      "--extended-errors", "hint,detail,errcode",  # Show extended error details
+      "--no-ignore-rbac",
+      "--disable-default-mutations",
+      "--skip-plugins", "graphile-build-pg:PgMutationProceduresPlugin",
       "--append-plugins",
       "postgraphile-plugin-connection-filter,@graphile/pg-aggregates",
       "--cors"

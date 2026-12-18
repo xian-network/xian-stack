@@ -112,6 +112,22 @@ pm2 logs --lines 1000
 exit
 ```
 
+### Check the read-only GraphQL API
+
+PostGraphile uses the BDS reader role and exposes queries only. GraphiQL
+remains available at `/graphiql`. Restart PostGraphile after a schema change
+to refresh the schema without granting the API permission to install
+database watch fixtures.
+
+```sh
+docker compose -f docker-compose-core.yml -f docker-compose-core-bds.yml up -d --no-deps --force-recreate postgraphile
+python3 ops/check_graphql.py http://localhost:5000/graphql
+```
+
+The check fails on an exposed mutation root, GraphQL errors (even with
+HTTP 200), or malformed pair data. For monitoring a populated DEX,
+pass `--min-pairs 1` to also fail on empty results.
+
 ### 3.9 Stop the Node
 ```bash
 make core-bds-down
