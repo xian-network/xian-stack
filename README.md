@@ -135,6 +135,16 @@ make core-bds-down
 
 ---
 
+## Optional reboot recovery for an existing validator
+
+Docker normally restarts the core container into an idle shell environment.
+After a host reboot you still need `make up` or `make up-bds`. To resume these
+processes automatically, see [validator reboot recovery](ops/recovery.md).
+The override is opt-in and requires an existing node with exclusive use of
+its signing key.
+
+---
+
 ## 4. Running a Node in Development Mode (Core Dev)
 
 ### 4.1 Build the Dev Environment

@@ -1,0 +1,18 @@
+# Optional final override for an existing, exclusively operated node.
+services:
+  core:
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    volumes:
+      - ./ops/start_node.py:/usr/local/bin/start_node.py:ro
+    environment:
+      XIAN_CHAIN_ID: ${XIAN_CHAIN_ID:?Set the expected chain ID}
+      XIAN_VALIDATOR_ADDRESS: ${XIAN_VALIDATOR_ADDRESS:?Set the public validator address}
+    command: ["python3", "-u", "/usr/local/bin/start_node.py", "--start"]
+    healthcheck:
+      test: ["CMD", "python3", "/usr/local/bin/start_node.py", "--health"]
+      start_period: 2m
+      interval: 30s
+      timeout: 5s
+      retries: 3
